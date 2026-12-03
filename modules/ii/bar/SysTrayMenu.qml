@@ -55,10 +55,6 @@ PopupWindow {
                 stackView.pop();
         }
 
-        StyledRectangularShadow {
-            target: popupBackground
-            opacity: popupBackground.opacity
-        }
 
         Rectangle {
             id: popupBackground
