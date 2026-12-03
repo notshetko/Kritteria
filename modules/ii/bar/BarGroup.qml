@@ -177,7 +177,7 @@ Item {
 
         color: Qt.rgba((Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).r, (Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).g, (Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).b, 0.28)
 
-        border.width: root.morphEdge !== "" ? 0 : root.style.borderWidth ?? (root.paintBackground && root.isSegmented && !root.isMaterial ? 1 : 0)
+        border.width: 0
         border.color: root.resolveColorName(root.style.borderColor) ?? Appearance.colors.colLayer0Border
 
         topLeftRadius: root.flatTL ? 0 : root.style.radius ?? ((root.isMaterial && root.paintMaterialPill) ? root.fullRadius : (Config.options?.bar.borderless === "separated" ? root.fullRadius : root.startRadius))
