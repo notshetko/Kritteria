@@ -150,8 +150,8 @@ Item {
         implicitHeight: parent.height - Appearance.sizes.hyprlandGapsOut * 2
         implicitWidth: sidebarWidth - Appearance.sizes.hyprlandGapsOut * 2
         color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
-        border.width: 1
-        border.color: ColorUtils.transparentize(Appearance.colors.colLayer0Border, 0.8) 
+        border.width: 0
+
         radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 5
 
         ReorderableColumn {
