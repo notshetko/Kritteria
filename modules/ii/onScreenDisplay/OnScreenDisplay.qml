@@ -167,9 +167,6 @@ Scope {
                             implicitWidth: protectionMessageBackground.implicitWidth
                             opacity: root.protectionMessage !== "" ? 1 : 0
 
-                            StyledRectangularShadow {
-                                target: protectionMessageBackground
-                            }
                             Rectangle {
                                 id: protectionMessageBackground
                                 anchors.centerIn: parent
