@@ -170,9 +170,6 @@ Item { // Wrapper
         }
     }
 
-    StyledRectangularShadow {
-        target: searchWidgetContent
-    }
 
     ClipboardPopover {
         id: clipboardPopover
