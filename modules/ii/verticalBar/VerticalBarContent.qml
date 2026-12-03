@@ -99,7 +99,7 @@ Item {
                 : Appearance.colors.colUiBackground)
             : "transparent"
         radius: Config.options.bar.cornerStyle === 1 ? Appearance.rounding.windowRounding + 6 : 0
-        border.width: (!root.centerOnly && Config.options.bar.cornerStyle === 1) ? 1 : 0
+        border.width: 0
         border.color: Config.options.bar.showBackground ? Appearance.colors.colLayer0Border : "transparent"
     }
 
@@ -125,7 +125,7 @@ Item {
             ? Appearance.getColorFromName(Config.options.bar.frameColor)
             : Appearance.colors.colUiBackground
         radius: Config.options.bar.cornerStyle === 1 ? Appearance.rounding.windowRounding : 0
-        border.width: Config.options.bar.cornerStyle === 1 ? 1 : 0
+        border.width: 0
         border.color: Appearance.colors.colLayer0Border
 
         bottomRightRadius: Config.options.bar.cornerStyle === 0 && !Config.options.bar.bottom ? Appearance.rounding.screenRounding : radius
