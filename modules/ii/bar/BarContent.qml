@@ -84,9 +84,7 @@ Item {
         anchors.fill: parent
         anchors.margins: Config.options.bar.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0
         color: (!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)
-            ? (Config.options.bar.followFrameColor
-                ? Appearance.getColorFromName(Config.options.bar.frameColor)
-                : Appearance.colors.colUiBackground)
+            ? Qt.rgba(root.materialPillBgColor.r, root.materialPillBgColor.g, root.materialPillBgColor.b, 0.22)
             : "transparent"
         radius: Config.options.bar.cornerStyle === 1 ? Appearance.rounding.windowRounding : 0
         border.width: (!centerOnly && Config.options.bar.cornerStyle === 1) ? 1 : 0
@@ -161,9 +159,9 @@ Item {
             ? (Config.options.bar.cornerStyle === 1 ? middleRow.implicitWidth + 8 : middleRow.implicitWidth - 4)
             : middleRow.implicitWidth + 10
         height: GlobalStates.dynamicIslandEnabled ? parent.height : parent.height - (Config.options.bar.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut * 2 : 0)
-        color: Qt.rgba((root.useTabWrapper ? "transparent" : Config.options.bar.followFrameColor).r, (root.useTabWrapper ? "transparent" : Config.options.bar.followFrameColor).g, (root.useTabWrapper ? "transparent" : Config.options.bar.followFrameColor).b, 0.28)
-            ? Appearance.getColorFromName(Config.options.bar.frameColor)
-            : Appearance.colors.colUiBackground
+        color: root.useTabWrapper
+            ? "transparent"
+            : Qt.rgba(root.materialPillBgColor.r, root.materialPillBgColor.g, root.materialPillBgColor.b, 0.22)
         radius: Config.options.bar.cornerStyle === 1 || root.useTabWrapper ? Appearance.rounding.windowRounding : 0
         border.width: Config.options.bar.cornerStyle === 1 ? 1 : 0
         border.color: Appearance.colors.colLayer0Border
