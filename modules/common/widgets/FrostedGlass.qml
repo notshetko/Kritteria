@@ -4,7 +4,7 @@ import QtQuick
 // This item only draws translucent color and rounded geometry.
 // Hyprland owns the backdrop blur through layer rules. No QML capture,
 // ShaderEffectSource, wallpaper sampling, FastBlur, masks, or text processing.
-Rectangle {
+Item {
     id: root
 
     property color tint: "#242531"
@@ -32,21 +32,23 @@ Rectangle {
         Math.min(1, root.tintOpacity * root.tint.a)
     )
 
-    radius: root.cardRadius
-    topLeftRadius: root.topLeftRadius
-    topRightRadius: root.topRightRadius
-    bottomRightRadius: root.bottomRightRadius
-    bottomLeftRadius: root.bottomLeftRadius
+    Rectangle {
+        anchors.fill: parent
 
-    antialiasing: true
-    border.width: 0
-    visible: root.materialEnabled && root.effectiveTintOpacity > 0.005
-    color: root.materialEnabled
-        ? Qt.rgba(
+        radius: root.cardRadius
+        topLeftRadius: root.topLeftRadius
+        topRightRadius: root.topRightRadius
+        bottomRightRadius: root.bottomRightRadius
+        bottomLeftRadius: root.bottomLeftRadius
+
+        antialiasing: true
+        border.width: 0
+        visible: root.materialEnabled && root.effectiveTintOpacity > 0.005
+        color: Qt.rgba(
             root.tint.r,
             root.tint.g,
             root.tint.b,
             root.effectiveTintOpacity
         )
-        : "transparent"
+    }
 }
