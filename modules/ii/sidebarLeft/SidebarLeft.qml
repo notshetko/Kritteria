@@ -246,10 +246,6 @@ Scope { // Scope
                 onClicked: panelWindow.hide()
             }
 
-            StyledRectangularShadow {
-                target: sidebarLeftBackground
-                radius: sidebarLeftBackground.radius
-            }
             WindowGlass {
                 anchors.fill: sidebarLeftBackground
                 cardRadius: sidebarLeftBackground.radius
