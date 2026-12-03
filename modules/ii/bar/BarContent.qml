@@ -87,7 +87,7 @@ Item {
             ? Qt.rgba(root.materialPillBgColor.r, root.materialPillBgColor.g, root.materialPillBgColor.b, 0.22)
             : "transparent"
         radius: Config.options.bar.cornerStyle === 1 ? Appearance.rounding.windowRounding : 0
-        border.width: (!centerOnly && Config.options.bar.cornerStyle === 1) ? 1 : 0
+        border.width: 0
         border.color: Config.options.bar.cornerStyle === 1 && !Config.options.bar.showBackground ? "transparent" : ColorUtils.transparentize(Appearance.colors.colLayer0Border, 0.8) 
     }
 
@@ -163,7 +163,7 @@ Item {
             ? "transparent"
             : Qt.rgba(root.materialPillBgColor.r, root.materialPillBgColor.g, root.materialPillBgColor.b, 0.22)
         radius: Config.options.bar.cornerStyle === 1 || root.useTabWrapper ? Appearance.rounding.windowRounding : 0
-        border.width: Config.options.bar.cornerStyle === 1 ? 1 : 0
+        border.width: 0
         border.color: Appearance.colors.colLayer0Border
 
         bottomLeftRadius:  Config.options.bar.cornerStyle === 0 && !Config.options.bar.bottom ? Appearance.rounding.screenRounding : radius
