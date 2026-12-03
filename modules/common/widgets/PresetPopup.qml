@@ -16,14 +16,12 @@ Popup {
     closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
 
     background: Item {
-        StyledRectangularShadow { target: popupBg }
         Rectangle {
             id: popupBg
             anchors.fill: parent
             radius: Appearance.rounding.small
             color: Appearance.m3colors.m3surfaceContainerHigh
-            border.width: 1
-            border.color: Appearance.colors.colLayer0Border
+            border.width: 0
         }
     }
 
