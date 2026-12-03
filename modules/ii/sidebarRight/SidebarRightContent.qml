@@ -134,9 +134,6 @@ Item {
     implicitHeight: sidebarRightBackground.implicitHeight
     implicitWidth: sidebarRightBackground.implicitWidth
 
-    StyledRectangularShadow {
-        target: sidebarRightBackground
-    }
     Rectangle {
         id: sidebarRightBackground
         WindowGlass {
