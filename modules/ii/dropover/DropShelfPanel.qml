@@ -43,9 +43,6 @@ PanelWindow {
         }
     }
 
-    StyledRectangularShadow {
-        target: shelfBg
-    }
 
     Rectangle {
         id: shelfBg
@@ -58,8 +55,7 @@ PanelWindow {
         anchors.fill: parent
         radius: Appearance.rounding.large
         color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
-        border.width: 1
-        border.color: Appearance.colors.colLayer0Border
+        border.width: 0
 
         ColumnLayout {
             id: contentColumn
