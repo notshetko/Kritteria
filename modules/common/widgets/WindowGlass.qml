@@ -1,6 +1,8 @@
 import QtQuick
 import qs.modules.common
 
+// Backwards-compatible surface adapter.
+// All live backdrop blur is owned by Hyprland; this QML item only supplies tint.
 Item {
     id: root
 
@@ -12,29 +14,38 @@ Item {
     property color tint: "transparent"
     property bool glassEnabled: true
     property bool fullscreenSurface: false
-    // end4-pC's original subtle glass tint level; the compositor provides the live blur.
-    property real tintStrength: 0.30
-    // Kept for compatibility with existing bar/panel callers.
+    property real tintStrength: 0.18
+
+    // Compatibility properties. The compositor, not QML, handles blur geometry.
     property real flareLeft: 0
     property real flareRight: 0
     property real hangLeft: 0
     property real hangRight: 0
     property int edge: 0
 
-    readonly property real materialAlpha: Math.max(0, Math.min(1, root.tint.a * root.tintStrength))
+    readonly property real materialAlpha: Math.max(
+        0,
+        Math.min(1, root.tint.a * root.tintStrength)
+    )
+    readonly property bool materialVisible: root.glassEnabled
+        && (Config.options?.background?.widgets?.glass?.enable ?? false)
+        && root.materialAlpha > 0.005
 
-    Rectangle {
+    FrostedGlass {
         anchors.fill: parent
-        visible: root.glassEnabled
-            && (Config.options?.background?.widgets?.glass?.enable ?? false)
-            && root.materialAlpha > 0.005
-        radius: root.cardRadius
+        materialEnabled: root.materialVisible
+        tint: root.tint
+        tintOpacity: root.tintStrength
+        cardRadius: root.cardRadius
         topLeftRadius: root.topLeftRadius
         topRightRadius: root.topRightRadius
         bottomRightRadius: root.bottomRightRadius
         bottomLeftRadius: root.bottomLeftRadius
-        antialiasing: true
-        color: Qt.rgba(root.tint.r, root.tint.g, root.tint.b, root.materialAlpha)
-        border.width: 0
+
+        flareLeft: root.flareLeft
+        flareRight: root.flareRight
+        hangLeft: root.hangLeft
+        hangRight: root.hangRight
+        edge: root.edge
     }
 }
