@@ -40,6 +40,7 @@ Rectangle {
 
     antialiasing: true
     border.width: 0
+    visible: root.materialEnabled && root.effectiveTintOpacity > 0.005
     color: root.materialEnabled
         ? Qt.rgba(
             root.tint.r,
