@@ -85,9 +85,6 @@ PopupWindow {
             yScale: root.barVertical ? 0.8 : 0.4
         }
 
-        StyledRectangularShadow {
-            target: popupBackground
-        }
 
         Rectangle {
             id: popupBackground
