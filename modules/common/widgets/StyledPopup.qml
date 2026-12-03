@@ -290,10 +290,6 @@ LazyLoader {
                 yScale: root.morph ? (root.barVertical ? 1 : 0.01) : (root.barVertical ? 0.8 : 0.4)
             }
 
-            StyledRectangularShadow {
-                target: popupBackground
-                visible: !root.morph
-            }
 
             Rectangle {
                 id: popupBackground
@@ -316,8 +312,7 @@ LazyLoader {
                 topRightRadius: popupWindow.flat("tr") ? 0 : radius
                 bottomLeftRadius: popupWindow.flat("bl") ? 0 : radius
                 bottomRightRadius: popupWindow.flat("br") ? 0 : radius
-                border.width: root.morph ? 0 : 1
-                border.color: Appearance.colors.colLayer0Border
+                border.width: 0
 
                 Fillet {
                     visible: root.morph
