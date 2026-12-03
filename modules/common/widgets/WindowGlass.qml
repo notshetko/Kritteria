@@ -12,8 +12,8 @@ Item {
     property color tint: "transparent"
     property bool glassEnabled: true
     property bool fullscreenSurface: false
-    // end4-pC's original subtle glass tint level; the compositor provides the live blur.
-    property real tintStrength: 0.30
+    // Keep only a restrained neutral tint; Hyprland provides the live backdrop blur.
+    property real tintStrength: 0.18
     // Kept for compatibility with existing bar/panel callers.
     property real flareLeft: 0
     property real flareRight: 0
