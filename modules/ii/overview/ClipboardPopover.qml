@@ -83,9 +83,6 @@ Item {
         id: hoverHandler
     }
 
-    StyledRectangularShadow {
-        target: card
-    }
 
     Rectangle {
         id: card
