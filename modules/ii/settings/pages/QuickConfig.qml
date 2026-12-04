@@ -49,43 +49,14 @@ ContentPage {
 
     component GlassCard: Item {
         id: glass
-        required property Item backdrop
         property real cardRadius: Appearance.rounding.large
         default property alias content: contentHolder.data
-
-        Item {
-            anchors.fill: parent
-            layer.enabled: true
-            layer.effect: OpacityMask {
-                maskSource: Rectangle {
-                    width: glass.width
-                    height: glass.height
-                    radius: glass.cardRadius
-                }
-            }
-
-            ShaderEffectSource {
-                id: blurSource
-                anchors.fill: parent
-                sourceItem: glass.backdrop
-                sourceRect: Qt.rect(glass.x, glass.y, glass.width, glass.height)
-                visible: false
-            }
-            FastBlur {
-                anchors.fill: parent
-                source: blurSource
-                radius: 128
-            }
-            Rectangle {
-                anchors.fill: parent
-                color: ColorUtils.transparentize(Appearance.colors.colLayer1, 0.4)
-            }
-        }
 
         Rectangle {
             anchors.fill: parent
             radius: glass.cardRadius
-            color: "transparent"
+            antialiasing: true
+            color: ColorUtils.transparentize(Appearance.colors.colLayer1, 0.4)
         }
 
         Item {
@@ -96,61 +67,14 @@ ContentPage {
 
     component GlassPopup: Item {
         id: glassPopup
-        required property Item backdrop
         property real cardRadius: Appearance.rounding.normal
         default property alias content: contentHolder.data
 
-        function syncBackdropRect() {
-            if (!backdrop)
-                return
-            const p = glassPopup.mapToItem(backdrop, 0, 0)
-            const x = Math.max(0, Math.min(p.x, backdrop.width - glassPopup.width))
-            const y = Math.max(0, Math.min(p.y, backdrop.height - glassPopup.height))
-            const w = Math.min(glassPopup.width, backdrop.width)
-            const h = Math.min(glassPopup.height, backdrop.height)
-            popupBlurSource.sourceRect = Qt.rect(x, y, w, h)
-        }
-        onWidthChanged: syncBackdropRect()
-        onHeightChanged: syncBackdropRect()
-        onXChanged: syncBackdropRect()
-        onYChanged: syncBackdropRect()
-        onBackdropChanged: syncBackdropRect()
-        Component.onCompleted: syncBackdropRect()
-
-        Connections {
-            target: glassPopup.backdrop
-            function onWidthChanged() { glassPopup.syncBackdropRect() }
-            function onHeightChanged() { glassPopup.syncBackdropRect() }
-            function onXChanged() { glassPopup.syncBackdropRect() }
-            function onYChanged() { glassPopup.syncBackdropRect() }
-        }
-
-        Item {
+        Rectangle {
             anchors.fill: parent
-            layer.enabled: true
-            layer.effect: OpacityMask {
-                maskSource: Rectangle {
-                    width: glassPopup.width
-                    height: glassPopup.height
-                    radius: glassPopup.cardRadius
-                }
-            }
-
-            ShaderEffectSource {
-                id: popupBlurSource
-                anchors.fill: parent
-                sourceItem: glassPopup.backdrop
-                visible: false
-            }
-            FastBlur {
-                anchors.fill: parent
-                source: popupBlurSource
-                radius: 64
-            }
-            Rectangle {
-                anchors.fill: parent
-                color: ColorUtils.transparentize(Appearance.colors.colLayer1, 0.25)
-            }
+            radius: glassPopup.cardRadius
+            antialiasing: true
+            color: ColorUtils.transparentize(Appearance.colors.colLayer1, 0.25)
         }
 
         Item {
@@ -165,7 +89,6 @@ ContentPage {
         property string popupId
         property var popupHost: null
         property int maxVisibleRows: 9
-        property Item backdrop
         property string popupTitle
         property real popupXOffset: 0
         property var options: []
@@ -173,11 +96,6 @@ ContentPage {
         property var pickValue: value => {}
         readonly property bool popupVisible: popupHost !== null && popupHost.openPopup === popupId
         readonly property bool hoveredAnywhere: buttonHoverHandler.hovered || popupHoverHandler.hovered
-
-        onPopupVisibleChanged: {
-            if (popupVisible)
-                popupGlass.syncBackdropRect();
-        }
 
         onHoveredAnywhereChanged: {
             if (hoveredAnywhere) {
@@ -251,7 +169,6 @@ ContentPage {
             GlassPopup {
                 id: popupGlass
                 anchors.fill: parent
-                backdrop: barScreenPopupButton.backdrop
 
                 Rectangle {
                     anchors.fill: parent
@@ -399,8 +316,7 @@ ContentPage {
 
                 GlassCard {
                     id: bottomBar
-                    backdrop: wallpaperImg
-                    height: 64
+                                        height: 64
                     anchors {
                         left: parent.left
                         right: parent.right
@@ -441,8 +357,7 @@ ContentPage {
                                 iconText: "position_bottom_right"
                                 popupId: "barPosition"
                                 popupHost: page
-                                backdrop: wallpaperImg
-                                popupTitle: Translation.tr("Bar position")
+                                                                popupTitle: Translation.tr("Bar position")
                                 options: [
                                     { displayName: Translation.tr("Top"), icon: "arrow_upward", value: 0 },
                                     { displayName: Translation.tr("Left"), icon: "arrow_back", value: 2 },
@@ -459,8 +374,7 @@ ContentPage {
                                 iconText: "settop_component"
                                 popupId: "barStyle"
                                 popupHost: page
-                                backdrop: wallpaperImg
-                                popupTitle: Translation.tr("Bar style")
+                                                                popupTitle: Translation.tr("Bar style")
                                 options: [
                                     { displayName: Translation.tr("Hug"), icon: "line_curve", value: 0 },
                                     { displayName: Translation.tr("Split Hug"), icon: "splitscreen", value: 6 },
@@ -479,8 +393,7 @@ ContentPage {
                                 iconText: "tab_group"
                                 popupId: "groupStyle"
                                 popupHost: page
-                                backdrop: wallpaperImg
-                                popupTitle: Translation.tr("Group style")
+                                                                popupTitle: Translation.tr("Group style")
                                 options: [
                                     { displayName: Translation.tr("None"), icon: "block", value: "transparent" },
                                     { displayName: Translation.tr("Pills"), icon: "pill", value: "pills" },
@@ -496,8 +409,7 @@ ContentPage {
                                 iconText: "rounded_corner"
                                 popupId: "screenCorner"
                                 popupHost: page
-                                backdrop: wallpaperImg
-                                popupTitle: Translation.tr("Screen round corner")
+                                                                popupTitle: Translation.tr("Screen round corner")
                                 options: [
                                     { displayName: Translation.tr("No"), icon: "close", value: 0 },
                                     { displayName: Translation.tr("Yes"), icon: "check", value: 1 },
@@ -550,8 +462,7 @@ ContentPage {
                             popupId: "schemes"
                             popupHost: page
                             popupXOffset: (isMinimal ? -30 : -40) - (namedMode ? 68 : 0)
-                            backdrop: wallpaperImg
-                            popupTitle: Translation.tr("Color scheme")
+                                                        popupTitle: Translation.tr("Color scheme")
                             readonly property bool namedMode: ColorSchemes.current !== ""
                             options: namedMode ? [{ displayName: "Material", icon: "auto_awesome", value: "" }].concat(
                                 ColorSchemes.schemeOptions().filter(o => o.value !== "").map(o => ({ displayName: o.displayName, icon: "palette", value: o.value }))
