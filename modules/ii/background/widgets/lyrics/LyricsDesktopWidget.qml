@@ -677,8 +677,9 @@ AbstractBackgroundWidget {
                         layer.enabled: root.blurEnabled && row.dist > 0 && !root.instrumentalNow
                         layer.effect: MultiEffect {
                             blurEnabled: true
-                            blur: row.dist === 1 ? 0.12 : row.dist === 2 ? 0.25 : 0.38
-                            blurMax: 16
+                            blur: row.dist === 1 ? 0.32 : row.dist === 2 ? 0.68 : 1.0
+                            blurMax: 36
+                            blurMultiplier: 0.75
                             autoPaddingEnabled: true
                         }
 
