@@ -16,7 +16,7 @@ Item {
     property bool blurEnabled: true
     property real strength: 0.42
 
-    opacity: strength
+    opacity: Math.max(0, Math.min(1, strength * 0.58))
     visible: opacity > 0.005
 
     Item {
@@ -37,7 +37,7 @@ Item {
             layer.effect: MultiEffect {
                 blurEnabled: root.blurEnabled
                 blur: root.blurEnabled ? 0.82 : 0.16
-                blurMax: 112
+                blurMax: 52
                 autoPaddingEnabled: true
             }
             ShapePath {
@@ -73,7 +73,7 @@ Item {
             layer.effect: MultiEffect {
                 blurEnabled: root.blurEnabled
                 blur: root.blurEnabled ? 0.90 : 0.18
-                blurMax: 128
+                blurMax: 56
                 autoPaddingEnabled: true
             }
             ShapePath {
@@ -109,7 +109,7 @@ Item {
             layer.effect: MultiEffect {
                 blurEnabled: root.blurEnabled
                 blur: root.blurEnabled ? 0.86 : 0.14
-                blurMax: 104
+                blurMax: 48
                 autoPaddingEnabled: true
             }
             ShapePath {
@@ -142,9 +142,9 @@ Item {
             opacity: 0.52
             layer.enabled: true
             layer.effect: MultiEffect {
-                blurEnabled: true
-                blur: 0.94
-                blurMax: 128
+                blurEnabled: root.blurEnabled
+                blur: root.blurEnabled ? 0.82 : 0
+                blurMax: 56
                 autoPaddingEnabled: true
             }
             ShapePath {
