@@ -16,7 +16,7 @@ Scope {
         sourceComponent: FloatingWindow {
             id: window
             title: "illogical-impulse Settings"
-            color: Appearance.colors.colUiBackground
+            color: "transparent"
 
             WindowGlass {
                 anchors.fill: parent
