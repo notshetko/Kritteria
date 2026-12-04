@@ -16,7 +16,7 @@ Item {
     property bool blurEnabled: true
     property real strength: 0.42
 
-    opacity: Math.max(0, Math.min(1, strength * 0.58))
+    opacity: Math.max(0, Math.min(1, strength * 0.36))
     visible: opacity > 0.005
 
     Item {
@@ -24,6 +24,17 @@ Item {
         anchors.fill: parent
         scale: 1 + root.energy * 0.018
         transformOrigin: Item.Center
+
+        // Blur the complete cloud once, after all colour volumes have been composited.
+        // This softens the outside contour instead of blurring each puff independently.
+        layer.enabled: root.blurEnabled
+        layer.effect: MultiEffect {
+            blurEnabled: true
+            blur: 0.92
+            blurMax: 56
+            blurMultiplier: 0.85
+            autoPaddingEnabled: true
+        }
 
         // Main lavender volume, broad and feathered.
         Shape {
@@ -33,13 +44,6 @@ Item {
             width: parent.width * 0.80
             height: parent.height * 0.48
             rotation: -4 + Math.sin(root.time * 0.17) * 3
-            layer.enabled: true
-            layer.effect: MultiEffect {
-                blurEnabled: root.blurEnabled
-                blur: root.blurEnabled ? 0.82 : 0.16
-                blurMax: 52
-                autoPaddingEnabled: true
-            }
             ShapePath {
                 strokeColor: "transparent"
                 startX: mainVolume.width * 0.5
@@ -69,13 +73,6 @@ Item {
             height: parent.height * 0.68
             rotation: 18 + Math.sin(root.time * 0.15) * 5
             opacity: 0.86
-            layer.enabled: true
-            layer.effect: MultiEffect {
-                blurEnabled: root.blurEnabled
-                blur: root.blurEnabled ? 0.90 : 0.18
-                blurMax: 56
-                autoPaddingEnabled: true
-            }
             ShapePath {
                 strokeColor: "transparent"
                 startX: cyanBloom.width * 0.5
@@ -105,13 +102,6 @@ Item {
             height: parent.height * 0.38
             rotation: -15 + Math.sin(root.time * 0.18 + 2.0) * 4
             opacity: 0.74
-            layer.enabled: true
-            layer.effect: MultiEffect {
-                blurEnabled: root.blurEnabled
-                blur: root.blurEnabled ? 0.86 : 0.14
-                blurMax: 48
-                autoPaddingEnabled: true
-            }
             ShapePath {
                 strokeColor: "transparent"
                 startX: violetBloom.width * 0.5
@@ -140,13 +130,6 @@ Item {
             width: parent.width * 0.66
             height: parent.height * 0.22
             opacity: 0.52
-            layer.enabled: true
-            layer.effect: MultiEffect {
-                blurEnabled: root.blurEnabled
-                blur: root.blurEnabled ? 0.82 : 0
-                blurMax: 56
-                autoPaddingEnabled: true
-            }
             ShapePath {
                 strokeColor: "transparent"
                 startX: lowerHaze.width * 0.5
