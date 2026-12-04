@@ -231,91 +231,22 @@ AbstractBackgroundWidget {
                 implicitWidth: root.snapWidth3
                 implicitHeight: root.snapHeight3
 
-                Item {
-                    id: bgImage
+                Rectangle {
+                    id: backdropTint
                     anchors.fill: parent
-                    visible: false
-
-                    // Only feeds the FastBlur used when widget blur is off
-                    property string effectiveSource: Config.options.background.widgets.blurWidgets ? "" : "file://" + (GlobalStates.screenLocked && Config.options.background.lockWall !== ""
-                        ? Config.options.background.lockWall
-                        : Config.options.background.wallpaperPath)
-
-                    Image {
-                        id: bgImageA
-                        anchors.fill: parent
-                        fillMode: Image.PreserveAspectCrop
-                        sourceSize: Qt.size(root.snapWidth3, root.snapHeight3)
-                        asynchronous: true
-                        cache: false
-                        opacity: 1
-                        Behavior on opacity {
-                            NumberAnimation { duration: 400; easing.type: Easing.InOutCubic }
-                        }
-                    }
-                    Image {
-                        id: bgImageB
-                        anchors.fill: parent
-                        fillMode: Image.PreserveAspectCrop
-                        sourceSize: Qt.size(root.snapWidth3, root.snapHeight3)
-                        asynchronous: true
-                        cache: false
-                        opacity: 0
-                        Behavior on opacity {
-                            NumberAnimation { duration: 400; easing.type: Easing.InOutCubic }
-                        }
-                    }
-
-                    property bool usingA: true
-
-                    onEffectiveSourceChanged: {
-                        if (usingA) {
-                            bgImageB.source = effectiveSource
-                            bgImageB.opacity = 1
-                            bgImageA.opacity = 0
-                        } else {
-                            bgImageA.source = effectiveSource
-                            bgImageA.opacity = 1
-                            bgImageB.opacity = 0
-                        }
-                        usingA = !usingA
-                    }
-
-                    Component.onCompleted: {
-                        bgImageA.source = effectiveSource
-                    }
-                }
-
-                FastBlur {
-                    id: blurredBg
-                    anchors.fill: bgImage
-                    visible: !Config.options.background.widgets.blurWidgets 
-                    source: bgImage
-                    radius: 48
-                    layer.enabled: true
-                    layer.effect: OpacityMask {
-                        maskSource: Rectangle {
-                            width: outerRect.width
-                            height: outerRect.height
-                            radius: Appearance.rounding?.verylarge ?? 30
-                        }
-                    }
-                }
-
-                FastBlurred {
-                    anchors.fill: parent
-                    blurSource: root.wallpaperItem
-                    cardRadius: Appearance.rounding?.verylarge ?? 30
-                    tint: Appearance.colors.colLayer1
-                    tintOpacity: 0.55
-                    trackX: root.x  
-                    trackY: root.y
-                    visible: Config.options.background.widgets.blurWidgets 
+                    radius: Appearance.rounding?.verylarge ?? 30
+                    antialiasing: true
+                    color: Qt.rgba(
+                        Appearance.colors.colLayer1.r,
+                        Appearance.colors.colLayer1.g,
+                        Appearance.colors.colLayer1.b,
+                        0.55
+                    )
                 }
 
                 Rectangle {
-                    anchors.fill: blurredBg
-                    radius: Appearance.rounding?.verylarge ?? 30
+                    anchors.fill: backdropTint
+                    radius: backdropTint.radius
                     color: Appearance.colors.colScrim
                     opacity: 0.1
                 }
