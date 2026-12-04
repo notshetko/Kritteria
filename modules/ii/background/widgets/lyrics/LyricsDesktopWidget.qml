@@ -672,6 +672,16 @@ AbstractBackgroundWidget {
                         spacing: 1
                         rotation: row.wheelTilt
                         scale: row.current ? 1 : (row.dist === 1 ? 0.985 : 0.955)
+
+                        // Keep the focused lyric crisp and restore optical depth to surrounding lines.
+                        layer.enabled: root.blurEnabled && row.dist > 0 && !root.instrumentalNow
+                        layer.effect: MultiEffect {
+                            blurEnabled: true
+                            blur: row.dist === 1 ? 0.12 : row.dist === 2 ? 0.25 : 0.38
+                            blurMax: 16
+                            autoPaddingEnabled: true
+                        }
+
                         transform: Translate { y: row.lyricOffset }
                         Behavior on rotation { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
                         Behavior on scale { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
