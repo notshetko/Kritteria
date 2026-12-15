@@ -306,7 +306,7 @@ LazyLoader {
                 implicitWidth: (popupWindow.innerContent?.implicitWidth ?? 0) + margin * 2
                 implicitHeight: (popupWindow.innerContent?.implicitHeight ?? 0) + margin * 2
 
-                color: Qt.rgba((Appearance.colors.colUiPopupBackground).r, (Appearance.colors.colUiPopupBackground).g, (Appearance.colors.colUiPopupBackground).b, 0.28)
+                color: Qt.rgba((Appearance.colors.colUiPopupBackground).r, (Appearance.colors.colUiPopupBackground).g, (Appearance.colors.colUiPopupBackground).b, 0.20)
                 radius: Appearance.rounding.large + 5
                 topLeftRadius: popupWindow.flat("tl") ? 0 : radius
                 topRightRadius: popupWindow.flat("tr") ? 0 : radius

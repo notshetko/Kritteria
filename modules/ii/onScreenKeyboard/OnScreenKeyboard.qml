@@ -78,7 +78,7 @@ Scope { // Scope
                     tint: parent?.color ?? 'transparent'
                 }
                 anchors.centerIn: parent
-                color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+                color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
                 radius: Appearance.rounding.windowRounding
                 property real padding: 10
                 implicitWidth: oskRowLayout.implicitWidth + padding * 2

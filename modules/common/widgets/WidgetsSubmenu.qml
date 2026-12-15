@@ -16,7 +16,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Appearance.rounding.verylarge
-        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
 
         WindowGlass {
             anchors.fill: parent

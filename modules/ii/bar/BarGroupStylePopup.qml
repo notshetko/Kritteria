@@ -97,7 +97,7 @@ PopupWindow {
             anchors.fill: parent
             implicitWidth: 340
             implicitHeight: content.implicitHeight + 32
-            color: Qt.rgba((Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer).r, (Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer).g, (Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer).b, 0.28)
+            color: Qt.rgba((Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer).r, (Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer).g, (Config.options.appearance.uiBackground === "oled" ? "#000000" : Appearance.m3colors.m3surfaceContainer).b, 0.20)
             radius: Appearance.rounding.large
 
             ColumnLayout {

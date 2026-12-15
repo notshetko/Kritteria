@@ -27,7 +27,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: schemeGrid.implicitHeight + 20
             radius: Appearance.rounding.verylarge
-            color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+            color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
 
             WindowGlass {
                 anchors.fill: parent
@@ -127,7 +127,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: centeredCol.implicitHeight + 16
             radius: Appearance.rounding.verylarge
-            color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+            color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
 
             WindowGlass {
                 anchors.fill: parent
@@ -200,7 +200,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: transCol.implicitHeight + 16
             radius: Appearance.rounding.verylarge
-            color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+            color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
 
             WindowGlass {
                 anchors.fill: parent

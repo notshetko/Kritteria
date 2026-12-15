@@ -54,7 +54,7 @@ PanelWindow {
         }
         anchors.fill: parent
         radius: Appearance.rounding.large
-        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
         border.width: 0
 
         ColumnLayout {

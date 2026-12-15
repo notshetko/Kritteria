@@ -16,7 +16,7 @@ Rectangle {
         tint: parent?.color ?? 'transparent'
     }
     radius: Appearance.rounding.normal
-    color: Qt.rgba((Appearance.colors.colLayer1).r, (Appearance.colors.colLayer1).g, (Appearance.colors.colLayer1).b, 0.28)
+    color: Qt.rgba((Appearance.colors.colLayer1).r, (Appearance.colors.colLayer1).g, (Appearance.colors.colLayer1).b, 0.20)
 
     NotificationList {
         anchors.fill: parent

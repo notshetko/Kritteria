@@ -223,7 +223,7 @@ Scope {
                             anchors.bottomMargin: dockRoot.position === "bottom" ? dockRoot.gap : 0
                             anchors.leftMargin: dockRoot.macos ? -DockMagnify.totalExtra / 2 : (dockRoot.position === "left" ? dockRoot.gap : dockRoot.position === "right" ? dockRoot.shadowMargin : 0)
                             anchors.rightMargin: dockRoot.macos ? -DockMagnify.totalExtra / 2 : (dockRoot.position === "right" ? dockRoot.gap : dockRoot.position === "left" ? dockRoot.shadowMargin : 0)
-                            color: Qt.rgba((Config.options.dock.showBackground ? dockRoot.backgroundColor : "transparent").r, (Config.options.dock.showBackground ? dockRoot.backgroundColor : "transparent").g, (Config.options.dock.showBackground ? dockRoot.backgroundColor : "transparent").b, 0.28)
+                            color: Qt.rgba((Config.options.dock.showBackground ? dockRoot.backgroundColor : "transparent").r, (Config.options.dock.showBackground ? dockRoot.backgroundColor : "transparent").g, (Config.options.dock.showBackground ? dockRoot.backgroundColor : "transparent").b, 0.20)
                             border.width: 0
                             border.color: Appearance.getColorFromName(Config.options.dock.borderColor)
                             radius: Config.options.dock.radius

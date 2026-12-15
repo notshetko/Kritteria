@@ -146,7 +146,7 @@ Item {
         anchors.fill: parent
         implicitHeight: parent.height - Appearance.sizes.hyprlandGapsOut * 2
         implicitWidth: sidebarWidth - Appearance.sizes.hyprlandGapsOut * 2
-        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.28)
+        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
         border.width: 0
 
         radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 5
@@ -220,7 +220,7 @@ Item {
                     readonly property real inset: 5
                     anchors.fill: parent
                     radius: Appearance.rounding.normal
-                    color: Qt.rgba((Appearance.colors.colLayer1).r, (Appearance.colors.colLayer1).g, (Appearance.colors.colLayer1).b, 0.28)
+                    color: Qt.rgba((Appearance.colors.colLayer1).r, (Appearance.colors.colLayer1).g, (Appearance.colors.colLayer1).b, 0.20)
 
                     Rectangle {
                         id: wallpaperRect
@@ -444,7 +444,7 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: Appearance.rounding.normal
-                color: Qt.rgba((Config.options.background.widgets.glass.enable ? Appearance.colors.colLayer1 : "transparent").r, (Config.options.background.widgets.glass.enable ? Appearance.colors.colLayer1 : "transparent").g, (Config.options.background.widgets.glass.enable ? Appearance.colors.colLayer1 : "transparent").b, 0.28)
+                color: Qt.rgba((Config.options.background.widgets.glass.enable ? Appearance.colors.colLayer1 : "transparent").r, (Config.options.background.widgets.glass.enable ? Appearance.colors.colLayer1 : "transparent").g, (Config.options.background.widgets.glass.enable ? Appearance.colors.colLayer1 : "transparent").b, 0.20)
 
                 WindowGlass {
                     anchors.fill: parent

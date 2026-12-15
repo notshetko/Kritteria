@@ -23,7 +23,7 @@ Rectangle {
     implicitWidth: contentItem.implicitWidth + root.horizontalPadding * 2
     implicitHeight: contentItem.implicitHeight + root.verticalPadding * 2
     radius: Appearance.rounding.normal
-    color: Qt.rgba((Appearance.colors.colLayer1).r, (Appearance.colors.colLayer1).g, (Appearance.colors.colLayer1).b, 0.28)
+    color: Qt.rgba((Appearance.colors.colLayer1).r, (Appearance.colors.colLayer1).g, (Appearance.colors.colLayer1).b, 0.20)
     property real verticalPadding: 4
     property real horizontalPadding: 12
 

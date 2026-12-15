@@ -18,7 +18,7 @@ Rectangle {
     default property alias actionButtons: actions.data
     Layout.fillWidth: true
     Layout.fillHeight: true
-    color: Qt.rgba((containerColor).r, (containerColor).g, (containerColor).b, 0.28)
+    color: Qt.rgba((containerColor).r, (containerColor).g, (containerColor).b, 0.20)
     radius: Appearance.rounding.normal
 
     signal inputTextChanged(); // Signal emitted when text changes

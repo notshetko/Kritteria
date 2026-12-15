@@ -74,7 +74,7 @@ PopupWindow {
                 margins: root.padding
             }
 
-            color: Qt.rgba((Appearance.colors.colLayer0).r, (Appearance.colors.colLayer0).g, (Appearance.colors.colLayer0).b, 0.28)
+            color: Qt.rgba((Appearance.colors.colLayer0).r, (Appearance.colors.colLayer0).g, (Appearance.colors.colLayer0).b, 0.20)
             radius: Appearance.rounding.windowRounding
             border.width: 0
             clip: true

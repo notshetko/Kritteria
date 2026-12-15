@@ -93,7 +93,7 @@ Item {
             fill: parent
             margins: Config.options.bar.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0
         }
-        color: Qt.rgba(((!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)).r, ((!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)).g, ((!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)).b, 0.28)
+        color: Qt.rgba(((!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)).r, ((!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)).g, ((!centerOnly && Config.options.bar.showBackground && Config.options.bar.cornerStyle !== 2 && !root.useTabWrapper)).b, 0.20)
             ? (Config.options.bar.followFrameColor
                 ? Appearance.getColorFromName(Config.options.bar.frameColor)
                 : Appearance.colors.colUiBackground)
@@ -121,7 +121,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         height: middleCol.implicitHeight + 7
         width: parent.width - (Config.options.bar.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut * 2 : 0)
-        color: Qt.rgba((Config.options.bar.followFrameColor).r, (Config.options.bar.followFrameColor).g, (Config.options.bar.followFrameColor).b, 0.28)
+        color: Qt.rgba((Config.options.bar.followFrameColor).r, (Config.options.bar.followFrameColor).g, (Config.options.bar.followFrameColor).b, 0.20)
             ? Appearance.getColorFromName(Config.options.bar.frameColor)
             : Appearance.colors.colUiBackground
         radius: Config.options.bar.cornerStyle === 1 ? Appearance.rounding.windowRounding : 0
@@ -171,7 +171,7 @@ Item {
                     ? (root.hasTabs ? (topMaterialCol.implicitHeight + 16) : (topMaterialCol.implicitHeight + 10))
                     : 0
                 radius: root.hasTabs ? 0 : Appearance.rounding.full
-                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.28)
+                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.20)
 
                 topLeftRadius: root.hasTabs ? 0 : radius
                 topRightRadius: root.hasTabs ? 0 : radius
@@ -301,7 +301,7 @@ Item {
                     ? (root.hasTabs ? (centerMaterialCol.implicitHeight + 16) : (centerMaterialCol.implicitHeight + 10))
                     : 0
                 radius: root.hasTabs ? 0 : Appearance.rounding.full
-                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.28)
+                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.20)
 
                 topLeftRadius: (root.hasTabs && Config.options.bar.bottom) ? Appearance.rounding.screenRounding : (root.hasTabs ? 0 : radius)
                 bottomLeftRadius: (root.hasTabs && Config.options.bar.bottom) ? Appearance.rounding.screenRounding : (root.hasTabs ? 0 : radius)
@@ -435,7 +435,7 @@ Item {
                     ? (root.hasTabs ? (bottomMaterialCol.implicitHeight + 16) : (bottomMaterialCol.implicitHeight + 10))
                     : 0
                 radius: root.hasTabs ? 0 : Appearance.rounding.full
-                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.28)
+                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.20)
 
                 bottomLeftRadius: root.hasTabs ? 0 : radius
                 bottomRightRadius: root.hasTabs ? 0 : radius

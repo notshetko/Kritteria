@@ -237,7 +237,7 @@ Item {
                 width: leftMaterialRow.implicitWidth + (root.hasTabs ? 16 : 10)
                 height: root.hasTabs ? parent.height : leftMaterialRow.implicitHeight
                 radius: root.hasTabs ? 0 : Appearance.rounding.full
-                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.28)
+                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.20)
 
                 topLeftRadius: root.hasTabs ? 0 : radius
                 bottomLeftRadius: root.hasTabs ? 0 : radius
@@ -394,7 +394,7 @@ Item {
                 width: centerMaterialRow.implicitWidth + (root.hasTabs ? 16 : 10)
                 height: root.hasTabs ? parent.height : centerMaterialRow.implicitHeight 
                 radius: root.hasTabs ? 0 : Appearance.rounding.full
-                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.28)
+                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.20)
 
                 topLeftRadius: (root.hasTabs && Config.options.bar.bottom) ? Appearance.rounding.screenRounding : (root.hasTabs ? 0 : radius)
                 topRightRadius: (root.hasTabs && Config.options.bar.bottom) ? Appearance.rounding.screenRounding : (root.hasTabs ? 0 : radius)
@@ -536,7 +536,7 @@ Item {
                 width: rightMaterialRow.implicitWidth + (root.hasTabs ? 16 : 10)
                 height: root.hasTabs ? parent.height : rightMaterialRow.implicitHeight 
                 radius: root.hasTabs ? 0 : Appearance.rounding.full
-                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.28)
+                color: Qt.rgba((root.materialPillBgColor).r, (root.materialPillBgColor).g, (root.materialPillBgColor).b, 0.20)
 
                 topRightRadius: root.hasTabs ? 0 : radius
                 bottomRightRadius: root.hasTabs ? 0 : radius

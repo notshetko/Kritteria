@@ -88,7 +88,7 @@ Item {
         implicitWidth: workspaceColumnLayout.implicitWidth + padding * 2
         implicitHeight: workspaceColumnLayout.implicitHeight + padding * 2
         radius: root.largeWorkspaceRadius + padding
-        color: Qt.rgba((Appearance.colors.colUiSurfaceContainer).r, (Appearance.colors.colUiSurfaceContainer).g, (Appearance.colors.colUiSurfaceContainer).b, 0.28)
+        color: Qt.rgba((Appearance.colors.colUiSurfaceContainer).r, (Appearance.colors.colUiSurfaceContainer).g, (Appearance.colors.colUiSurfaceContainer).b, 0.20)
 
         Column { // Workspaces
             id: workspaceColumnLayout

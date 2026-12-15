@@ -37,7 +37,7 @@ AbstractBackgroundWidget {
         implicitHeight: root.cardHeight
         widget: root
         tint: statCard.bgColor
-        tintOpacity: 0.48
+        tintOpacity: 0.32
         color: statCard.glass && Config.options.background.widgets.glass.enable
             ? "transparent" : statCard.bgColor
 

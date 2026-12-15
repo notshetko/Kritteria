@@ -185,7 +185,7 @@ PopupWindow {
             }
             implicitHeight: content.implicitHeight + root.cardPadding * 2
             radius: root.cardRadius
-            color: Qt.rgba((Appearance.colors.colUiPopupBackground).r, (Appearance.colors.colUiPopupBackground).g, (Appearance.colors.colUiPopupBackground).b, 0.28)
+            color: Qt.rgba((Appearance.colors.colUiPopupBackground).r, (Appearance.colors.colUiPopupBackground).g, (Appearance.colors.colUiPopupBackground).b, 0.20)
             border.width: 1
             border.color: Appearance.colors.colLayer0Border
             opacity: 0
@@ -339,7 +339,7 @@ PopupWindow {
                     Layout.fillWidth: true
                     implicitHeight: root.hasFolder && avatarModel.count > 0 ? Math.min(grid.contentHeight, root.gridMaxHeight) + root.gridPadding * 2 : 110
                     radius: root.innerRadius
-                    color: Qt.rgba((Appearance.colors.colLayer2Base).r, (Appearance.colors.colLayer2Base).g, (Appearance.colors.colLayer2Base).b, 0.28)
+                    color: Qt.rgba((Appearance.colors.colLayer2Base).r, (Appearance.colors.colLayer2Base).g, (Appearance.colors.colLayer2Base).b, 0.20)
 
                     WindowGlass {
                         anchors.fill: parent

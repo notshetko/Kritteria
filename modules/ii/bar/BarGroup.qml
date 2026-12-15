@@ -175,7 +175,7 @@ Item {
                             ? Appearance.colors.colUiBackground
                             : root.resolvedGroupColor)
 
-        color: Qt.rgba((Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).r, (Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).g, (Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).b, 0.28)
+        color: Qt.rgba((Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).r, (Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).g, (Config.options.background.widgets.glass.enable && fill.a > 0 ? "transparent" : fill).b, 0.20)
 
         border.width: 0
         border.color: root.resolveColorName(root.style.borderColor) ?? Appearance.colors.colLayer0Border

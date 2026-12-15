@@ -93,7 +93,7 @@ Item {
             tint: parent?.color ?? 'transparent'
         }
         radius: Appearance.rounding.normal
-        color: Qt.rgba((Appearance.colors.colBackgroundSurfaceContainer).r, (Appearance.colors.colBackgroundSurfaceContainer).g, (Appearance.colors.colBackgroundSurfaceContainer).b, 0.28)
+        color: Qt.rgba((Appearance.colors.colBackgroundSurfaceContainer).r, (Appearance.colors.colBackgroundSurfaceContainer).g, (Appearance.colors.colBackgroundSurfaceContainer).b, 0.20)
         implicitWidth: content.implicitWidth + 24
         implicitHeight: content.implicitHeight + 24
         width: implicitWidth

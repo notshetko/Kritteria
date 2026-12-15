@@ -123,7 +123,7 @@ MouseArea { // Notification group area
         }
         anchors.left: parent.left
         width: parent.width
-        color: Qt.rgba((popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2).r, (popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2).g, (popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2).b, 0.28)
+        color: Qt.rgba((popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2).r, (popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2).g, (popup ? Appearance.colors.colBackgroundSurfaceContainer : Appearance.colors.colLayer2).b, 0.20)
         radius: Appearance.rounding.normal
         anchors.leftMargin: root.xOffset
 

@@ -7,7 +7,7 @@ Rectangle {
     property bool blurred: Config.options.background.widgets.blurWidgets
     property bool shadowed: Config.options.background.widgets.shadow
     property color tint: Appearance.colors.colLayer1
-    property real tintOpacity: 0.48
+    property real tintOpacity: 0.32
     property bool glass: true
 
     radius: Appearance.rounding?.verylarge ?? 30
