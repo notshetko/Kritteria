@@ -1,38 +1,36 @@
 import QtQuick
 import QtQuick.Layouts
-import qs
 import qs.services
 import qs.modules.common
-import qs.modules.common.models
 import qs.modules.common.widgets
-import Quickshell.Io
-import Quickshell.Wayland
-import Quickshell.Hyprland
 
+// Indicador de distribución de teclado. Clic izquierdo = siguiente distribución.
 Loader {
     id: root
-    property color contentColor: Appearance.colors.colOnLayer0
-    property bool contentColorOverridden: false
+
     property bool vertical: false
     property color color: Appearance.colors.colOnSurfaceVariant
+    // Se mantienen por compatibilidad con quien los asigne desde la barra
+    property color contentColor: Appearance.colors.colOnLayer0
+    property bool contentColorOverridden: false
 
     sourceComponent: Item {
-        implicitWidth: root.vertical ? null : rowLayout.implicitWidth + 8
-        implicitHeight: root.vertical ? rowLayout.implicitHeight + 6 : null
+        implicitWidth: layoutCodeText.implicitWidth + 8
+        implicitHeight: layoutCodeText.implicitHeight + 6
 
-        RowLayout {
-            id: rowLayout
+        StyledText {
+            id: layoutCodeText
             anchors.centerIn: parent
-            spacing: 5
+            horizontalAlignment: Text.AlignHCenter
+            text: HyprlandXkb.currentLayoutCode
+            font.pixelSize: Appearance.font.pixelSize.small
+            color: root.contentColorOverridden ? root.contentColor : root.color
+            animateChange: true
+        }
 
-            StyledText {
-                id: layoutCodeText
-                horizontalAlignment: Text.AlignHCenter
-                text: WM.compositor === "niri" ? NiriXkb.currentLayoutCode : HyprlandXkb.currentLayoutCode
-                font.pixelSize: Appearance.font.pixelSize.small
-                color: root.contentColor
-                animateChange: true
-            }
+        TapHandler {
+            acceptedButtons: Qt.LeftButton
+            onTapped: HyprlandXkb.switchNext()
         }
     }
 }

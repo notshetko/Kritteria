@@ -5,34 +5,54 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import qs.modules.common
-import qs.services
 
 /**
- * Exposes the active Hyprland Xkb keyboard layout name and code for indicators.
+ * Distribución de teclado activa en Hyprland (nombre + código) y
+ * función para pasar a la siguiente. Solo Hyprland.
  */
 Singleton {
     id: root
-    // You can read these
+
     property list<string> layoutCodes: []
     property var cachedLayoutCodes: ({})
     property string currentLayoutName: ""
     property string currentLayoutCode: ""
-    // For the service
-    property var baseLayoutFilePath: "/usr/share/X11/xkb/rules/base.lst"
+    property string baseLayoutFilePath: "/usr/share/X11/xkb/rules/base.lst"
     property bool needsLayoutRefresh: false
 
-    // Update the layout code according to the layout name (Hyprland gives the name not the code)
-    onCurrentLayoutNameChanged: root.updateLayoutCode()
+    // Pasa a la siguiente distribución en todos los teclados
+    function switchNext() {
+        if (layoutCodes.length <= 1) {
+            console.warn("HyprlandXkb: solo hay una distribución configurada en Hyprland (kb_layout)");
+            return;
+        }
+        switchProc.running = true;
+    }
+
+    onCurrentLayoutNameChanged: updateLayoutCode()
+
     function updateLayoutCode() {
-        if (WM.compositor !== "hyprland") return;
+        if (currentLayoutName.length === 0)
+            return;
+
         if (cachedLayoutCodes.hasOwnProperty(currentLayoutName)) {
-            root.currentLayoutCode = cachedLayoutCodes[currentLayoutName];
-        } else {
-            getLayoutProc.running = true;
+            currentLayoutCode = cachedLayoutCodes[currentLayoutName];
+            return;
+        }
+
+        getLayoutProc.running = true;
+    }
+
+    Process {
+        id: switchProc
+        command: ["hyprctl", "switchxkblayout", "all", "next"]
+        onExited: (exitCode, exitStatus) => {
+            if (exitCode !== 0)
+                console.warn("HyprlandXkb: switchxkblayout falló, código", exitCode);
         }
     }
 
-    // Get the layout code from the base.lst file by grabbing the line with the current layout name
+    // Convierte el nombre largo que da Hyprland ("English (US)") en código ("us")
     Process {
         id: getLayoutProc
         command: ["cat", root.baseLayoutFilePath]
@@ -41,57 +61,79 @@ Singleton {
             id: layoutCollector
 
             onStreamFinished: {
+                const target = root.currentLayoutName;
                 const lines = layoutCollector.text.split("\n");
-                const targetDescription = root.currentLayoutName;
-                const foundLine = lines.find(line => {
-                    // Skip comment lines and empty lines
-                    if (!line.trim() || line.trim().startsWith('!'))
-                        return false;
+                let section = "";
+                let foundCode = "";
 
-                    // Match layout: (whitespace + ) key + whitespace + description
-                    const matchLayout = line.match(/^\s*(\S+)\s+(.+)$/);
-                    if (matchLayout && matchLayout[2] === targetDescription) {
-                        root.cachedLayoutCodes[matchLayout[2]] = matchLayout[1];
-                        root.currentLayoutCode = matchLayout[1];
-                        return true;
+                for (const rawLine of lines) {
+                    const line = rawLine.trim();
+                    if (!line)
+                        continue;
+
+                    if (line.startsWith("!")) {
+                        section = line.substring(1).trim();
+                        continue;
                     }
 
-                    // Match variant: (whitespace + ) variant + whitespace + key + whitespace + description
-                    const matchVariant = line.match(/^\s*(\S+)\s+(\S+)\s+(.+)$/);
-                    if (matchVariant && matchVariant[3] === targetDescription) {
-                        const complexLayout = matchVariant[2] + matchVariant[1];
-                        root.cachedLayoutCodes[matchVariant[3]] = complexLayout;
-                        root.currentLayoutCode = complexLayout;
-                        return true;
+                    if (section === "layout") {
+                        const m = line.match(/^(\S+)\s+(.+)$/);
+                        if (m && m[2].trim() === target) {
+                            foundCode = m[1];
+                            break;
+                        }
+                    } else if (section === "variant") {
+                        // formato: "intl   us: English (US, intl., with dead keys)"
+                        const m = line.match(/^(\S+)\s+(\S+):\s+(.+)$/);
+                        if (m && m[3].trim() === target) {
+                            foundCode = m[2];
+                            break;
+                        }
                     }
-                    
-                    return false;
-                });
+                }
+
+                if (foundCode.length > 0) {
+                    root.cachedLayoutCodes[target] = foundCode;
+                    root.currentLayoutCode = foundCode;
+                } else {
+                    console.warn("HyprlandXkb: no se pudo resolver el código para", target);
+                    root.currentLayoutCode = target;
+                }
             }
         }
     }
 
-    // Find out available layouts and current active layout. Should only be necessary on init
+    // Layouts disponibles y activo actual (al iniciar y tras recargar la config)
     Process {
         id: fetchLayoutsProc
-        running: WM.compositor === "hyprland"
+        running: true
         command: ["hyprctl", "-j", "devices"]
 
         stdout: StdioCollector {
             id: devicesCollector
+
             onStreamFinished: {
-                const parsedOutput = JSON.parse(devicesCollector.text);
-                const hyprlandKeyboard = parsedOutput["keyboards"].find(kb => kb.main === true);
-                root.layoutCodes = hyprlandKeyboard["layout"].split(",");
-                root.currentLayoutName = hyprlandKeyboard["active_keymap"];
+                try {
+                    const parsed = JSON.parse(devicesCollector.text);
+                    const keyboard = parsed.keyboards.find(kb => kb.main === true) ?? parsed.keyboards[0];
+
+                    if (!keyboard) {
+                        console.warn("HyprlandXkb: no se encontró ningún teclado");
+                        return;
+                    }
+
+                    root.layoutCodes = keyboard.layout.split(",");
+                    root.currentLayoutName = keyboard.active_keymap;
+                } catch (error) {
+                    console.warn("HyprlandXkb: error leyendo hyprctl devices:", error);
+                }
             }
         }
     }
 
-    // Update the layout name when it changes
     Connections {
         target: Hyprland
-        enabled: WM.compositor === "hyprland"
+
         function onRawEvent(event) {
             if (event.name === "activelayout") {
                 if (root.needsLayoutRefresh) {
@@ -99,14 +141,21 @@ Singleton {
                     fetchLayoutsProc.running = true;
                 }
 
-                if (root.layoutCodes.length <= 1) return;
+                if (root.layoutCodes.length <= 1)
+                    return;
 
-                const dataString = event.data;
-                root.currentLayoutName = dataString.substring(dataString.indexOf(",") + 1);
+                // data = "nombre-del-teclado,Nombre de la distribución"
+                const comma = event.data.indexOf(",");
+                if (comma < 0)
+                    return;
 
-                Config.options.osk.layout = root.currentLayoutName.split(" (")[0];
-            } else if (event.name == "configreloaded") {
+                root.currentLayoutName = event.data.substring(comma + 1).trim();
+
+                if (Config.options?.osk)
+                    Config.options.osk.layout = root.currentLayoutName.split(" (")[0];
+            } else if (event.name === "configreloaded") {
                 root.needsLayoutRefresh = true;
+                fetchLayoutsProc.running = true;
             }
         }
     }

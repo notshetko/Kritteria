@@ -123,10 +123,6 @@ Item {
                 color: root.iconColor
             }
         }
-        Loader {
-            source: "HyprlandXkbIndicator.qml"
-            onLoaded: item.color = root.iconColor
-        }
         MaterialSymbol {
             text: Network.materialSymbol
             iconSize: Appearance.font.pixelSize.larger
