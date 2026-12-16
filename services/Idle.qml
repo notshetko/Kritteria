@@ -2,21 +2,32 @@ pragma Singleton
 import qs.modules.common
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 
 /**
- * A nice wrapper for date and time strings.
+ * Keeps the session awake through zwp_idle_inhibitor_v1.
+ * The persisted value is restored once the state file is available.
  */
 Singleton {
     id: root
 
-    property alias inhibit: idleInhibitor.enabled
-    inhibit: false
+    property bool inhibit: false
+
+    function syncFromPersistent() {
+        root.inhibit = Persistent.states.idle.inhibit;
+    }
+
+    Component.onCompleted: {
+        if (Persistent.ready)
+            root.syncFromPersistent();
+    }
 
     Connections {
         target: Persistent
         function onReadyChanged() {
-            root.inhibit = Persistent.states.idle.inhibit;
+            if (Persistent.ready)
+                root.syncFromPersistent();
         }
     }
 
@@ -29,20 +40,47 @@ Singleton {
         Persistent.states.idle.inhibit = root.inhibit;
     }
 
+    IpcHandler {
+        target: "idle"
+
+        function status(): string {
+            return root.inhibit ? "on" : "off";
+        }
+
+        function enable(): void {
+            root.toggleInhibit(true);
+        }
+
+        function disable(): void {
+            root.toggleInhibit(false);
+        }
+
+        function toggle(): void {
+            root.toggleInhibit();
+        }
+    }
+
     IdleInhibitor {
         id: idleInhibitor
+        enabled: root.inhibit
+
+        // The inhibitor is attached to this surface. Keep it mapped and
+        // non-interactive, but out of the compositor's layout calculations.
         window: PanelWindow {
-            // Inhibitor requires a "visible" surface
-            // Actually not lol
-            implicitWidth: 0
-            implicitHeight: 0
+            visible: true
+            implicitWidth: 1
+            implicitHeight: 1
             color: "transparent"
-            // Just in case...
+            exclusionMode: ExclusionMode.Ignore
+            WlrLayershell.layer: WlrLayer.Background
+            WlrLayershell.namespace: "quickshell:idleInhibitor"
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
             anchors {
                 right: true
                 bottom: true
             }
-            // Make it not interactable
+
             mask: Region {
                 item: null
             }
