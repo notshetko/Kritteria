@@ -148,6 +148,35 @@ Singleton {
 
 	property bool canChangeVolume: this.activePlayer && this.activePlayer.volumeSupported && this.activePlayer.canControl;
 
+	readonly property MprisPlayer spotifyPlayer: {
+		const list = root.players;
+		return list.find(player => {
+			const dbus = (player.dbusName ?? "").toLowerCase();
+			const identity = (player.identity ?? "").toLowerCase();
+			const desktop = (player.desktopEntry ?? "").toLowerCase();
+			return dbus.includes("spotify") || identity.includes("spotify") || desktop.includes("spotify");
+		}) ?? null;
+	}
+
+	readonly property real spotifyVolume: root.spotifyPlayer?.volume ?? 0;
+	readonly property bool spotifyVolumeSupported: !!root.spotifyPlayer && root.spotifyPlayer.volumeSupported && root.spotifyPlayer.canControl;
+
+	function setSpotifyVolume(value) {
+		const player = root.spotifyPlayer;
+		if (!player || !player.canControl || !player.volumeSupported) return false;
+		player.volume = Math.max(0, Math.min(1, value));
+		return true;
+	}
+
+	function adjustSpotifyVolume(direction) {
+		const player = root.spotifyPlayer;
+		if (!player || !player.canControl || !player.volumeSupported) return false;
+		const current = typeof player.volume === "number" && isFinite(player.volume) ? player.volume : 0;
+		const next = Math.round(Math.max(0, Math.min(1, current + direction * 0.05)) * 100) / 100;
+		player.volume = next;
+		return true;
+	}
+
 	property bool loopSupported: this.activePlayer && this.activePlayer.loopSupported && this.activePlayer.canControl;
 	property var loopState: this.activePlayer?.loopState ?? MprisLoopState.None;
 	function setLoopState(loopState: var) {

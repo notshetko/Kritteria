@@ -229,8 +229,9 @@ Item {
             case "osd":
                 switch (GlobalStates.osdIndicatorType) {
                     case "brightness": return Hyprsunset.temperatureActive ? "routine" : "light_mode"
-                    case "gamma":      return "wb_twilight"
-                    default:           return "volume_up"
+                    case "gamma":         return "wb_twilight"
+                    case "spotifyVolume": return "volume_up"
+                    default:              return "volume_up"
                 }
             default: return "circle"
         }

@@ -30,6 +30,10 @@ Scope {
             id: "gamma",
             sourceUrl: "indicators/GammaIndicator.qml"
         },
+        {
+            id: "spotifyVolume",
+            sourceUrl: "indicators/SpotifyVolumeIndicator.qml"
+        },
     ]
 
     function triggerOsd() {
@@ -45,6 +49,14 @@ Scope {
         onTriggered: {
             GlobalStates.osdVolumeOpen = false;
             root.protectionMessage = "";
+        }
+    }
+
+    Connections {
+        target: GlobalStates
+        function onOsdSpotifyVolumeRequested() {
+            root.currentIndicator = "spotifyVolume";
+            root.triggerOsd();
         }
     }
 

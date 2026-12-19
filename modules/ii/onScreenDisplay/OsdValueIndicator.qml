@@ -13,6 +13,17 @@ Item {
     property bool scaleIcon: false
     property alias from: valueProgressBar.from
     property alias to: valueProgressBar.to
+    property color surfaceColor: Qt.rgba(Appearance.colors.colUiBackground.r, Appearance.colors.colUiBackground.g, Appearance.colors.colUiBackground.b, 0.20)
+    property color glassTint: root.surfaceColor
+    property color iconBackgroundColor: Appearance.colors.colSecondaryContainer
+    property color iconColor: Appearance.colors.colOnSecondaryContainer
+    property color sliderHighlightColor: Appearance.colors.colPrimary
+    property color sliderTrackColor: Appearance.colors.colSecondaryContainer
+    property color sliderHandleColor: Appearance.colors.colPrimary
+    property color sliderDotColor: Appearance.m3colors.m3onSecondaryContainer
+    property color sliderDotColorHighlighted: Appearance.m3colors.m3onPrimary
+    property color valueBackgroundColor: Appearance.colors.colTertiaryContainer
+    property color valueColor: Appearance.colors.colOnTertiaryContainer
 
     implicitWidth: Appearance.sizes.osdWidth + 4 * Appearance.sizes.elevationMargin + 80
     implicitHeight: valueIndicator.implicitHeight + 2 * Appearance.sizes.elevationMargin
@@ -21,16 +32,16 @@ Item {
         id: valueIndicator
         WindowGlass {
             anchors.fill: parent
-            glassEnabled: (parent?.color.a ?? 0) > 0
+            glassEnabled: root.surfaceColor.a > 0
             cardRadius: parent?.radius ?? 0
-            tint: parent?.color ?? 'transparent'
+            tint: root.glassTint
         }
         anchors {
             fill: parent
             margins: Appearance.sizes.elevationMargin
         }
         radius: Appearance.rounding.full
-        color: Qt.rgba((Appearance.colors.colUiBackground).r, (Appearance.colors.colUiBackground).g, (Appearance.colors.colUiBackground).b, 0.20)
+        color: root.surfaceColor
         implicitWidth: valueRow.implicitWidth
         implicitHeight: valueRow.implicitHeight
 
@@ -46,12 +57,12 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 width: 40
                 radius: height / 2
-                color: Appearance.colors.colSecondaryContainer
+                color: root.iconBackgroundColor
 
                 MaterialSymbol {
                     id: iconSymbol
                     anchors.centerIn: parent
-                    color: Appearance.colors.colOnSecondaryContainer
+                    color: root.iconColor
                     renderType: Text.QtRendering
                     text: root.icon
                     iconSize: 25
@@ -74,6 +85,11 @@ Item {
                 configuration: StyledSlider.Configuration.M
                 stopIndicatorValues: []
                 value: root.value
+                highlightColor: root.sliderHighlightColor
+                trackColor: root.sliderTrackColor
+                handleColor: root.sliderHandleColor
+                dotColor: root.sliderDotColor
+                dotColorHighlighted: root.sliderDotColorHighlighted
             }
 
             Rectangle {
@@ -82,12 +98,12 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 width: 46
                 radius: height / 2
-                color: Appearance.colors.colTertiaryContainer
+                color: root.valueBackgroundColor
 
                 StyledText { 
                     id: valueText
                     anchors.centerIn: parent
-                    color: Appearance.colors.colOnTertiaryContainer
+                    color: root.valueColor
                     font.pixelSize: Appearance.font.pixelSize.normal
                     font.features: { "tnum": 1 }
                     font.letterSpacing: 0.2

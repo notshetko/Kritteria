@@ -22,11 +22,13 @@ RowLayout {
         : Quickshell.screens.find(s => s.name === WM.focusedMonitor?.name)
     readonly property var brightnessMonitor: Brightness.getMonitorForScreen(focusedScreen)
 
+    readonly property bool spotifyOsd: GlobalStates.osdIndicatorType === "spotifyVolume"
+
     MaterialShapeWrappedMaterialSymbol {
         Layout.alignment: Qt.AlignVCenter
         wrappedShape: MaterialShape.Shape.Cookie12Sided
-        color: Appearance.colors.colPrimary
-        colSymbol: Appearance.colors.colOnPrimary
+        color: root.spotifyOsd ? "#1DB954" : Appearance.colors.colPrimary
+        colSymbol: root.spotifyOsd ? "#121212" : Appearance.colors.colOnPrimary
         text: root.iconForProviderId("osd")
         iconSize: root.isMaterial ? 20 : 16
         fill: 1
@@ -39,13 +41,14 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         text: {
             switch (GlobalStates.osdIndicatorType) {
-                case "brightness": return `${Math.round((brightnessMonitor?.brightness ?? 0.5) * 100)}`
-                case "gamma":      return `${Math.round((Hyprsunset.gamma ?? 50))}`
-                default:           return `${Math.round((Audio.sink?.audio?.volume ?? 0) * 100)}`
+                case "brightness":    return `${Math.round((brightnessMonitor?.brightness ?? 0.5) * 100)}`
+                case "gamma":         return `${Math.round((Hyprsunset.gamma ?? 50))}`
+                case "spotifyVolume": return `${Math.round((MprisController.spotifyVolume ?? 0) * 100)}`
+                default:              return `${Math.round((Audio.sink?.audio?.volume ?? 0) * 100)}`
             }
         }
         font.pixelSize: root.isMaterial ? Appearance.font.pixelSize.normal : Appearance.font.pixelSize.small
         font.features: { "tnum": 1 }
-        color: Appearance.colors.colOnLayer0
+        color: root.spotifyOsd ? "#1ED760" : Appearance.colors.colOnLayer0
     }
 }

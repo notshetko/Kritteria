@@ -110,6 +110,29 @@ Item {
         }
     }
 
+    WheelHandler {
+        id: spotifyVolumeWheel
+        target: root
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        property real accumulatedDelta: 0
+        property real stepThreshold: 120
+
+        onWheel: (event) => {
+            if (!MprisController.spotifyVolumeSupported) return;
+            const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.pixelDelta.y;
+            if (delta === 0) return;
+            spotifyVolumeWheel.accumulatedDelta += delta;
+            let changed = false;
+            while (Math.abs(spotifyVolumeWheel.accumulatedDelta) >= spotifyVolumeWheel.stepThreshold) {
+                const direction = spotifyVolumeWheel.accumulatedDelta > 0 ? 1 : -1;
+                spotifyVolumeWheel.accumulatedDelta -= direction * spotifyVolumeWheel.stepThreshold;
+                if (MprisController.adjustSpotifyVolume(direction)) changed = true;
+            }
+            if (changed) GlobalStates.osdSpotifyVolumeRequested();
+            event.accepted = true;
+        }
+    }
+
     // Vertical default
     Loader {
         id: mediaCircProg
