@@ -53,14 +53,15 @@ AbstractBackgroundWidget {
     property bool blurEnabled: configEntry.enableBlur ?? true
     property bool bounceEnabled: configEntry.enableBounce ?? true
     property bool backgroundEnabled: configEntry.enableBackground ?? true
-    readonly property bool glitchEnabled: configEntry.enableGlitch ?? true
+    property bool glitchEnabled: configEntry.enableGlitch ?? true
     property bool particlesEnabled: configEntry.enableParticles ?? true
     property bool karaokeBallEnabled: configEntry.enableKaraokeBall ?? true
     property bool waveLettersEnabled: configEntry.enableWaveLetters ?? false
+    property bool showSourceEnabled: configEntry.showSource ?? true
     property real bounceIntensity: Math.max(0, Math.min(1, Number(configEntry.bounceIntensity ?? 0.55)))
     property real waveIntensity: Number(configEntry.waveIntensity ?? 0.38)
     property real waveSpeed: Number(configEntry.waveSpeed ?? 1.0)
-    property real cloudOpacity: Number(configEntry.cloudOpacity ?? 0.55)
+    property real cloudOpacity: Number(configEntry.cloudOpacity ?? 0.42)
     property string accentMode: String(configEntry.accentMode ?? "album")
     readonly property real rowHeight: Math.max(44, Math.min(90, (root.height - 30) / 7))
     onActiveWordIndexChanged: {
@@ -74,7 +75,7 @@ AbstractBackgroundWidget {
     }
 
     readonly property string lyricFont: Appearance.font.family.main
-    property real lyricFontWeight: Math.max(400, Math.min(900, Number(root.configEntry.lyricFontWeight ?? 700)))
+    property real lyricFontWeight: Math.max(400, Math.min(900, Number(root.configEntry.lyricFontWeight ?? 750)))
     readonly property string albumArtUrl: String(LyricsService.activePlayer?.trackArtUrl ?? "")
     // Canvas samples the current MPRIS artwork into a tiny palette. Text and outlines follow the album,
     // with the outline always darker than the foreground for contrast. Material colors are fallback only.
@@ -113,7 +114,7 @@ AbstractBackgroundWidget {
         if (key === "blur") root.applyStudioSetting("enableBlur", !root.blurEnabled)
         else if (key === "bounce") root.applyStudioSetting("enableBounce", !root.bounceEnabled)
         else if (key === "background") root.applyStudioSetting("enableBackground", !root.backgroundEnabled)
-        else if (key === "glitch") root.configEntry.enableGlitch = !root.glitchEnabled
+        else if (key === "glitch") root.applyStudioSetting("enableGlitch", !root.glitchEnabled)
         else if (key === "particles") root.applyStudioSetting("enableParticles", !root.particlesEnabled)
         else if (key === "karaoke") root.applyStudioSetting("enableKaraokeBall", !root.karaokeBallEnabled)
     }
@@ -124,6 +125,7 @@ AbstractBackgroundWidget {
         else if (key === "enableBackground") { root.backgroundEnabled = !!value; root.configEntry.enableBackground = !!value }
         else if (key === "enableParticles") { root.particlesEnabled = !!value; root.configEntry.enableParticles = !!value }
         else if (key === "enableKaraokeBall") { root.karaokeBallEnabled = !!value; root.configEntry.enableKaraokeBall = !!value }
+        else if (key === "enableGlitch") { root.glitchEnabled = !!value; root.configEntry.enableGlitch = !!value }
         else if (key === "enableWaveLetters") { root.waveLettersEnabled = !!value; root.configEntry.enableWaveLetters = !!value }
         else if (key === "bounceIntensity") { root.bounceIntensity = Number(value); root.configEntry.bounceIntensity = Number(value) }
         else if (key === "lyricFontWeight") { root.lyricFontWeight = Number(value); root.configEntry.lyricFontWeight = Number(value) }
@@ -983,13 +985,13 @@ AbstractBackgroundWidget {
                 Rectangle { width: 1; height: 18; color: root.accentColor; opacity: 0.36; anchors.verticalCenter: parent.verticalCenter }
                 Text {
                     id: sourceToggle
-                    text: (root.configEntry.showSource ?? true) ? "closed_caption" : "info"
+                    text: root.showSourceEnabled ? "closed_caption" : "info"
                     color: root.accentColor
                     font.family: "Material Symbols Rounded"
                     font.pixelSize: 17
                     anchors.verticalCenter: parent.verticalCenter
                     scale: sourceMouse.containsMouse ? 1.08 : 1.0
-                    ToolTip.text: (root.configEntry.showSource ?? true) ? "Ocultar el proveedor actual" : "Mostrar el proveedor actual"
+                    ToolTip.text: root.showSourceEnabled ? "Ocultar el proveedor actual" : "Mostrar el proveedor actual"
                     ToolTip.visible: sourceMouse.containsMouse
                     ToolTip.delay: 420
                     ToolTip.timeout: 2600
@@ -1000,12 +1002,15 @@ AbstractBackgroundWidget {
                         anchors.margins: -3
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: root.configEntry.showSource = !(root.configEntry.showSource ?? true)
+                        onClicked: {
+                            root.showSourceEnabled = !root.showSourceEnabled
+                            root.configEntry.showSource = root.showSourceEnabled
+                        }
                     }
                 }
                 Text {
                     id: sourceText
-                    visible: root.configEntry.showSource ?? true
+                    visible: root.showSourceEnabled
                     text: LyricsService.sourceLabel || "LYRICS"
                     color: root.accentColor
                     font.pixelSize: 10

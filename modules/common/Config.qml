@@ -466,9 +466,14 @@ Singleton {
                         property bool enableGlitch: true
                         property bool enableParticles: true
                         property bool enableKaraokeBall: true
+                        property bool enableWaveLetters: false
+                        property real bounceIntensity: 0.55
+                        property real lyricFontWeight: 750
+                        property real waveIntensity: 0.38
+                        property real waveSpeed: 1.0
                         property string accentMode: "album"
                         property string customAccentColor: "#b7a1ff"
-                        property real cloudOpacity: 0.72
+                        property real cloudOpacity: 0.42
                         property real motionIntensity: 1.0
                         property bool prefetchEnabled: true
                     }

@@ -24,6 +24,7 @@ Rectangle {
     property real waveSpeed: 1.0
     property real cloudOpacity: 0.42
     property string accentMode: "album"
+    property bool syncing: false
     signal settingChanged(string key, var value)
 
     visible: open
@@ -35,7 +36,42 @@ Rectangle {
     clip: true
     Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
-    function setValue(key, value) { root.settingChanged(key, value) }
+    function setValue(key, value) {
+        if (root.syncing) return
+        root.settingChanged(key, value)
+        Qt.callLater(root.syncControls)
+    }
+
+    function syncToggle(control, value) {
+        if (control.checked !== !!value) control.checked = !!value
+    }
+
+    function syncSlider(control, value) {
+        const next = Number(value)
+        if (Math.abs(control.value - next) > 0.0001) control.value = next
+    }
+
+    // Controls keep their own value after the user edits them, which drops their
+    // declarative binding. Re-apply the relayed settings whenever the popup opens,
+    // changes tab, or a value is changed programmatically (for example reset).
+    function syncControls() {
+        root.syncing = true
+        syncSlider(fontWeightSlider, root.lyricFontWeight)
+        syncToggle(karaokeBallToggle, root.enableKaraokeBall)
+        syncToggle(bounceToggle, root.enableBounce)
+        syncSlider(bounceIntensitySlider, root.bounceIntensity)
+        syncToggle(waveToggle, root.enableWaveLetters)
+        syncSlider(waveIntensitySlider, root.waveIntensity)
+        syncSlider(waveSpeedSlider, root.waveSpeed)
+        syncToggle(backgroundToggle, root.enableBackground)
+        syncSlider(cloudOpacitySlider, root.cloudOpacity)
+        syncToggle(particlesToggle, root.enableParticles)
+        syncToggle(blurToggle, root.enableBlur)
+        root.syncing = false
+    }
+
+    onOpenChanged: if (open) Qt.callLater(root.syncControls)
+    onActiveTabChanged: Qt.callLater(root.syncControls)
 
     function resetDefaults() {
         setValue("accentMode", "album")
@@ -192,7 +228,7 @@ Rectangle {
                             model: [{ title: "Carátula", key: "album" }, { title: "Tema", key: "theme" }]
                             delegate: Rectangle {
                                 required property var modelData
-                                width: (parent.width - 12) / 3
+                                width: (parent.width - 6) / 2
                                 height: 36
                                 radius: 10
                                 color: String(root.accentMode) === modelData.key ? "#2ca9baff" : "#0dffffff"
