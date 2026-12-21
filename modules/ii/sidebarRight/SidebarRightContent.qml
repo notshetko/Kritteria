@@ -408,6 +408,14 @@ Item {
                             }
                         }
                         QuickToggleButton {
+                            toggled: false
+                            buttonIcon: "swap_horiz"
+                            onClicked: Quickshell.execDetached(["bash", Quickshell.shellPath("scripts/switch-to-v2.sh")])
+                            StyledToolTip {
+                                text: Translation.tr("Switch to Kritteria v2")
+                            }
+                        }
+                        QuickToggleButton {
                             toggled: GlobalStates.settingsOpen
                             buttonIcon: "settings"
                             onClicked: {
@@ -727,6 +735,14 @@ Item {
                     text: WM.compositor === "niri"
                         ? Translation.tr("Reload Niri & Quickshell")
                         : Translation.tr("Reload Hyprland & Quickshell")
+                }
+            }
+            QuickToggleButton {
+                toggled: false
+                buttonIcon: "swap_horiz"
+                onClicked: Quickshell.execDetached(["bash", Quickshell.shellPath("scripts/switch-to-v2.sh")])
+                StyledToolTip {
+                    text: Translation.tr("Switch to Kritteria v2")
                 }
             }
             QuickToggleButton {
